@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lentepro.controller.FormularioController"
+      spacing="14" prefWidth="520" styleClass="form-root">
+
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Registro / Edición de Arriendo" styleClass="form-title"/>
+
+    <VBox spacing="8" styleClass="card-section">
+        <Label text="1. Datos del Cliente (Máx. 4 equipos activos por cliente)" styleClass="section-title"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="txtRut" promptText="RUT (ej: 19876543)" prefWidth="160"/>
+            <Label text="-" styleClass="field-label"/>
+            <TextField fx:id="txtDv" promptText="DV" prefWidth="48"/>
+            <Button text="Buscar Cliente" onAction="#onBuscarCliente" styleClass="btn-secondary"/>
+        </HBox>
+        <HBox spacing="8">
+            <TextField fx:id="txtNombre" promptText="Nombre *" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtApPaterno" promptText="Apellido Paterno *" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtApMaterno" promptText="Apellido Materno" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <TextField fx:id="txtFono" promptText="Teléfono 9 dígitos (ej: 987654321)"/>
+    </VBox>
+
+    <VBox spacing="8" styleClass="card-section">
+        <Label text="2. Datos del Equipo (Capacidad: máx. 5 Cámaras / 8 Focos)" styleClass="section-title"/>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Código (Formato EQ01)" styleClass="field-label"/>
+                <TextField fx:id="txtId" promptText="EQ01"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Tipo de Equipo" styleClass="field-label"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Estado" styleClass="field-label"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Marca" styleClass="field-label"/>
+                <TextField fx:id="txtMarca" promptText="Ej: Sony, Godox"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Modelo" styleClass="field-label"/>
+                <TextField fx:id="txtModelo" promptText="Ej: Alpha A7 IV, SL60W"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="110">
+                <Label text="Días (1-30)" styleClass="field-label"/>
+                <TextField fx:id="txtDias" promptText="1 a 30"/>
+            </VBox>
+        </HBox>
+
+        <VBox fx:id="boxCamara" spacing="8">
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Megapíxeles (12 a 100 MP)" styleClass="field-label"/>
+                    <TextField fx:id="txtMegapixeles" promptText="Ej: 24"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Tipo de Lente (+$5.000 Teleobjetivo)" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbTipoLente" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="boxFoco" spacing="8">
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Potencia en Watts (50 a 1000 W)" styleClass="field-label"/>
+                    <TextField fx:id="txtWatts" promptText="Ej: 150"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Tipo de Luz (+$3.000 RGB)" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbTipoLuz" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="lblCostoEstimado" text="Costo estimado: $0" styleClass="indicator-total"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Arriendo" onAction="#onGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
